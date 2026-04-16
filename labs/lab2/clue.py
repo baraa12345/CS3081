@@ -1,21 +1,20 @@
 import termcolor
-
 from logic import *
 
-mustard = Symbol("ColMustard")
-plum = Symbol("ProfPlum")
-scarlet = Symbol("MsScarlet")
-characters = [mustard, plum, scarlet]
+alice = Symbol("AliceSuspect")
+bob = Symbol("BobSuspect")
+carol = Symbol("CarolSuspect")
+characters = [alice, bob, carol]
 
-ballroom = Symbol("ballroom")
-kitchen = Symbol("kitchen")
-library = Symbol("library")
-rooms = [ballroom, kitchen, library]
+office = Symbol("office")
+garage = Symbol("garage")
+basement = Symbol("basement")
+rooms = [office, garage, basement]
 
-knife = Symbol("knife")
-revolver = Symbol("revolver")
-wrench = Symbol("wrench")
-weapons = [knife, revolver, wrench]
+poison = Symbol("poison")
+rope = Symbol("rope")
+candlestick = Symbol("candlestick")
+weapons = [poison, rope, candlestick]
 
 symbols = characters + rooms + weapons
 
@@ -28,25 +27,25 @@ def check_knowledge(knowledge):
             print(f"{symbol}: MAYBE")
 
 
-# There must be a person, room, and weapon.
 knowledge = And(
-    Or(mustard, plum, scarlet),
-    Or(ballroom, kitchen, library),
-    Or(knife, revolver, wrench)
+    Or(alice, bob, carol),
+    Or(office, garage, basement),
+    Or(poison, rope, candlestick)
 )
 
-# Initial cards
 knowledge.add(And(
-    Not(mustard), Not(kitchen), Not(revolver)
+    Not(alice),
+    Not(office),
+    Not(poison)
 ))
 
-# Unknown card
 knowledge.add(Or(
-    Not(scarlet), Not(library), Not(wrench)
+    Not(bob),
+    Not(garage),
+    Not(rope)
 ))
 
-# Known cards
-knowledge.add(Not(plum))
-knowledge.add(Not(ballroom))
+knowledge.add(Not(candlestick))
+knowledge.add(Not(basement))
 
 check_knowledge(knowledge)

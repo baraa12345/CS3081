@@ -1,18 +1,19 @@
 from logic import *
 
-Srain = Symbol("rain") # it is raining rain
-hagrid = Symbol("hagrid") # harrry visited hagrid
-dumbledore = Symbol("dumbledore") #harry visited dumbledore
+rain = Symbol("rain")
+hagrid = Symbol("hagrid")
+dumbledore = Symbol("dumbledore")
 ron = Symbol("ron")
-Sentence = And(Srain,hagrid)
 
-print(Sentence.formula())
+sentence = And(rain, hagrid)
+print(sentence.formula())
 
 knowledge = And(
-    Implication(Not(rain), hagrid) ,
-    Or(hagrid,dumbledore),
-    Not(And(hagrid,dumbledore)),
+    Implication(Not(rain), hagrid),
+    Or(hagrid, dumbledore),
+    Not(And(hagrid, dumbledore)),
     dumbledore
-    
 )
- print(knowledge.formula())
+
+print(knowledge.formula())
+print(model_check(knowledge, rain))
